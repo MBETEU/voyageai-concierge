@@ -1,0 +1,26 @@
+destination_research_task:
+  description: >
+    Appelez vos outils pour "{pays}" et "{destination}". Listez en 8 lignes max :
+    capitale, langue, devise, températures min/max sur {duree} jours et tenue conseillée.
+  expected_output: Une fiche courte en puces (max 150 mots).
+  agent: destination_expert
+
+itinerary_planning_task:
+  description: >
+    À partir de la fiche destination/météo, proposez un itinéraire sur {duree} jours
+    à {destination} (Matin / Après-midi / Soir par jour) avec coût estimé en €.
+    Conservez les infos météo clés en tête de réponse.
+  expected_output: Itinéraire synthétique en puces de Jour 1 à Jour {duree} (max 350 mots).
+  agent: itinerary_planner
+
+budget_and_carnet_task:
+  description: >
+    Répartissez strictement {budget} € sur {duree} jours à {destination} ({duree} - 1 nuits
+    d'hôtel) et rédigez voyage.md en français avec ces 4 sections courtes :
+    1. Infos pratiques & météo
+    2. Itinéraire jour par jour (Matin / Après-midi / Soir)
+    3. Budget détaillé en € (total exact = {budget} €)
+    4. Conseils essentiels (3 puces max) et phrase de conclusion.
+  expected_output: Carnet Markdown complet et non tronqué (max 700 mots).
+  agent: budget_manager
+  output_file: voyage.md
