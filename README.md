@@ -84,5 +84,3 @@ __pycache__/
 GROQ_API_KEY=votre_cle_api_groq_ici
 
 
-4. Commandes PowerShell pour pousser sur GitHub (copier-coller dans le terminal)
-
